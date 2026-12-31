@@ -1,0 +1,57 @@
+# Filebox 自动构建
+# 触发条件: push 到 main / 提交 PR / 在 Actions 页面手动触发
+# 构建产物: 每次运行的 Actions 页面底部 Artifacts 区域, 按平台分成三个包下载
+#   - filebox-windows-amd64  (Windows 64位, 本机直接运行)
+#   - filebox-linux-amd64    (Linux 64位, 服务器用)
+#   - filebox-linux-arm64    (Linux ARM64, 树莓派等设备用)
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - goos: windows
+            goarch: amd64
+            ext: .exe
+          - goos: linux
+            goarch: amd64
+            ext: ""
+          - goos: linux
+            goarch: arm64
+            ext: ""
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.23'
+
+      - name: 静态检查 (go vet)
+        run: go vet ./...
+
+      # 依赖已 vendor, 构建全程不需要访问外网下载包;
+      # CGO_ENABLED=0 产出纯静态二进制, -trimpath -s -w 去掉路径和调试信息使体积更小
+      - name: 交叉编译
+        env:
+          GOOS: ${{ matrix.goos }}
+          GOARCH: ${{ matrix.goarch }}
+          CGO_ENABLED: 0
+        run: go build -trimpath -ldflags "-s -w" -o "filebox-${{ matrix.goos }}-${{ matrix.goarch }}${{ matrix.ext }}" .
+
+      - name: 上传构建产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: filebox-${{ matrix.goos }}-${{ matrix.goarch }}
+          path: filebox-${{ matrix.goos }}-${{ matrix.goarch }}${{ matrix.ext }}
+          if-no-files-found: error
