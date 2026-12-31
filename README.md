@@ -165,7 +165,7 @@ docker compose restart filebox
 
 ## 安全披露
 
-发现安全漏洞时，**请不要提交公开 Issue**，直接发邮件到 z_double_h@outlook.com，会尽快处理。
+发现安全漏洞时，**请不要提交公开 Issue**，请通过 GitHub 直接联系仓库所有者 [@RabbitZhh](https://github.com/RabbitZhh)。
 
 ## 许可证
 
