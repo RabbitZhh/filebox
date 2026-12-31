@@ -1,5 +1,8 @@
 # Filebox
 
+![Build](https://github.com/RabbitZhh/filebox/actions/workflows/build.yml/badge.svg)
+![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
+
 简洁的私有文件管理系统。Go 单二进制 + 内嵌网页界面，无数据库、无第三方运行时依赖。
 
 ## 特性
@@ -19,11 +22,13 @@
 ### 方式一：一键部署脚本（推荐，换环境通用）
 
 ```bash
-scp -r filebox/ root@服务器:/opt/filebox   # 或 git clone
-ssh root@服务器
+# 在服务器上:
+git clone https://github.com/RabbitZhh/filebox.git /opt/filebox
 cd /opt/filebox
 bash deploy.sh
 ```
+
+> 服务器没有 git 时，也可以下载源码 zip 或 scp 整个目录过去，再执行 `bash deploy.sh`。
 
 脚本自动完成：检查 Docker → 生成配置（无 config.yaml 时用随机密码创建 admin 账号）→ 构建镜像 → 启动 → 健康检查 → 打印访问地址。重复执行安全（已有配置和数据不会被覆盖）。
 
@@ -51,9 +56,21 @@ docker compose up -d
 ### 方式三：直接运行二进制
 
 ```bash
-go build -o filebox .        # 或下载对应平台编译好的文件
+go build -o filebox .        # 各平台预编译二进制见下方「下载预编译二进制」
 ./filebox -config config.yaml
 ```
+
+## 下载预编译二进制
+
+每次 push 到 main 都会由 GitHub Actions 自动构建三个平台的二进制。打开 [Actions 页面](https://github.com/RabbitZhh/filebox/actions)，点最近的运行记录，页面底部 **Artifacts** 区域下载：
+
+| 产物 | 平台 |
+|---|---|
+| `filebox-windows-amd64.exe` | Windows 64 位 |
+| `filebox-linux-amd64` | Linux 64 位（主流服务器） |
+| `filebox-linux-arm64` | Linux ARM64（树莓派等） |
+
+下载后 `./filebox -config config.yaml` 即可运行。Artifacts 默认保留 90 天，需要长期固定的下载链接建议从源码构建或配置 Release 发布。
 
 ## 配置说明
 
@@ -137,3 +154,21 @@ docker compose restart filebox
 - 后端：Go 标准库（net/http、embed、os），唯一第三方依赖 `gopkg.in/yaml.v3`（已 vendor，构建免联网）
 - 前端：原生 HTML/CSS/JS 单页应用，内嵌于二进制
 - 无数据库：文件元数据实时读取，回收站元数据为 JSON 文件
+
+## 参与贡献
+
+欢迎 Issue 和 Pull Request。提交 PR 前请确认：
+
+- `go vet ./...` 与 `go build` 通过（CI 也会自动校验）
+- 提交信息清楚说明改动内容与原因
+- 新增配置项时，同步更新 `config.yaml.example` 与本 README 的配置表
+
+## 安全披露
+
+发现安全漏洞时，**请不要提交公开 Issue**，直接发邮件到 z_double_h@outlook.com，会尽快处理。
+
+## 许可证
+
+[MIT](LICENSE) © 2026 RabbitZhh
+
+唯一第三方依赖 `gopkg.in/yaml.v3` 同为 MIT 许可（见 `vendor/gopkg.in/yaml.v3/LICENSE`），与本项目许可证兼容。
