@@ -1,0 +1,13 @@
+services:
+  filebox:
+    build: .
+    container_name: filebox
+    restart: unless-stopped
+    # 容器内以 uid 1000 运行; 宿主机数据目录属主需匹配:
+    #   sudo chown -R 1000:1000 ./data
+    user: "1000:1000"
+    ports:
+      - "${FILEBOX_PORT:-8080}:8080"
+    volumes:
+      - ./config.yaml:/config/config.yaml:ro
+      - ./data:/data

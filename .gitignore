@@ -1,0 +1,25 @@
+# ===== 本地数据与二进制 (勿提交) =====
+data/
+tdata/
+*.exe
+.tools/
+
+# ===== 配置文件 (含真实密码, 勿提交; 模板见 config.yaml.example) =====
+config.yaml
+config.test*.yaml
+*.local.yaml
+
+# ===== 默认忽略所有 shell 脚本, 仅放行 deploy.sh =====
+# 测试/调试脚本往往硬编码密码或真实 IP, 一律不进仓库
+*.sh
+!/deploy.sh
+
+# ===== 临时测试产物 =====
+*_body.json
+cookies*.txt
+*.jar
+
+# ===== 系统/编辑器 =====
+.DS_Store
+Thumbs.db
+*.swp

@@ -1,0 +1,31 @@
+# Filebox 配置示例 —— 复制为 config.yaml 后修改
+# 所有账号都在此配置, 没有内置管理员账户; 修改后需重启生效。
+
+server:
+  port: 8080            # 监听端口
+  session_hours: 72     # 登录会话有效期(小时)
+  secure_cookie: false  # HTTPS 站点(经 nginx 反代 + 证书)设为 true, 会话 Cookie 加 Secure 标志
+  trust_proxy: false    # 置于反向代理后且后端端口不对外暴露时设为 true, 登录限流按 X-Forwarded-For 真实 IP
+
+trash:
+  retention_days: 30    # 回收站保留天数; 0 = 永久保留(仅手动清理)
+
+index:
+  enabled: false        # 文件索引, 默认关闭(搜索走实时扫描)
+  rebuild_hours: 6      # 索引开启时的重建周期(小时)
+
+search:
+  max_scan: 200000      # 无索引搜索最多扫描条目数
+  max_results: 1000     # 最多返回结果数
+  timeout_seconds: 10   # 搜索超时(秒)
+
+upload:
+  max_size_mb: 0        # 单次上传请求大小上限(MB), 0 = 不限制
+
+users:
+  - username: alice
+    password: "pqRUMfeRYz8Lwkus"      # 随机示例密码, 部署时请替换为自己的强密码, 并 chmod 600 本文件
+    root: ./data/alice                # alice 的文件目录(相对路径以本文件所在目录为基准)
+  - username: bob
+    password: "bjNTmMqaTdhE8sdU"      # 随机示例密码, 请替换
+    root: ./data/bob

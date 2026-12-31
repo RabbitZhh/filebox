@@ -1,0 +1,15 @@
+data/
+tdata/
+*.exe
+.tools/
+config.yaml
+config.test*.yaml
+cookies*.txt
+server-test.sh
+verify-remote.sh
+pentest.sh
+verify-v3.sh
+verify-v4.sh
+dbg.sh
+.git/
+README.md

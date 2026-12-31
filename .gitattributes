@@ -1,0 +1,12 @@
+# 文本文件在仓库内统一为 LF, 避免跨平台换行符混乱
+* text=auto
+
+# Shell 脚本强制 LF: 保证 Linux 上 clone 后 deploy.sh 可直接执行
+*.sh text eol=lf
+
+# Go 源码 / 文档 / 配置统一 LF
+*.go text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.example text eol=lf

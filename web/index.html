@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Filebox - 私有文件管理</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<!-- 登录页 -->
+<div id="loginView" class="hidden">
+  <div class="login-card">
+    <h1>Filebox</h1>
+    <p class="login-sub">私有文件管理</p>
+    <input id="loginUser" type="text" placeholder="用户名" autocomplete="username">
+    <input id="loginPass" type="password" placeholder="密码" autocomplete="current-password">
+    <button id="loginBtn" class="primary">登 录</button>
+    <div id="loginError" class="login-error hidden"></div>
+  </div>
+</div>
+
+<!-- 主界面 -->
+<div id="appView" class="hidden">
+  <header>
+    <div class="brand">Filebox</div>
+    <nav id="breadcrumb"></nav>
+    <div class="search-box">
+      <input id="searchInput" type="text" placeholder="搜索文件名...">
+      <button id="searchBtn">搜索</button>
+    </div>
+    <div class="header-actions">
+      <button id="btnMkdir">新建文件夹</button>
+      <button id="btnNewText">新建文本</button>
+      <button id="btnUpload" class="primary">上传文件</button>
+      <button id="btnUploadDir">上传文件夹</button>
+      <button id="btnTrash">回收站</button>
+      <button id="btnRefresh">刷新</button>
+      <span id="whoami" class="whoami"></span>
+      <button id="btnLogout">退出</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 文件视图 -->
+    <div id="fileView">
+      <div class="toolbar">
+        <span id="pathInfo"></span>
+        <span class="spacer"></span>
+        <span id="pageInfo"></span>
+        <button id="prevPage">‹ 上一页</button>
+        <button id="nextPage">下一页 ›</button>
+      </div>
+      <div id="bulkBar" class="bulk-bar hidden">
+        <span id="selCount"></span>
+        <button id="btnBulkDelete" class="danger">删除所选</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th class="col-check"><input type="checkbox" id="checkAll"></th>
+            <th class="col-name sortable" data-sort="name">名称</th>
+            <th class="col-size sortable" data-sort="size">大小</th>
+            <th class="col-mtime sortable" data-sort="mtime">修改时间</th>
+            <th class="col-actions">操作</th>
+          </tr>
+        </thead>
+        <tbody id="fileBody"></tbody>
+      </table>
+    </div>
+
+    <!-- 搜索结果视图 -->
+    <div id="searchView" class="hidden">
+      <div class="toolbar">
+        <span id="searchInfo"></span>
+        <span class="spacer"></span>
+        <button id="backFromSearch">返回文件</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th class="col-name">名称</th>
+            <th class="col-path">位置</th>
+            <th class="col-size">大小</th>
+            <th class="col-mtime">修改时间</th>
+            <th class="col-actions">操作</th>
+          </tr>
+        </thead>
+        <tbody id="searchBody"></tbody>
+      </table>
+    </div>
+
+    <!-- 回收站视图 -->
+    <div id="trashView" class="hidden">
+      <div class="toolbar">
+        <span>回收站（删除的文件在此保留，超期自动清理）</span>
+        <span class="spacer"></span>
+        <button id="btnEmptyTrash" class="danger">清空回收站</button>
+        <button id="backFromTrash">返回文件</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th class="col-name">名称</th>
+            <th class="col-path">原位置</th>
+            <th class="col-size">大小</th>
+            <th class="col-mtime">删除时间</th>
+            <th class="col-actions">操作</th>
+          </tr>
+        </thead>
+        <tbody id="trashBody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <div id="dropOverlay" class="hidden">松开鼠标，上传文件/文件夹到当前目录</div>
+  <input type="file" id="fileInput" multiple class="hidden">
+  <input type="file" id="dirInput" webkitdirectory class="hidden">
+  <div id="uploadProgress" class="upload-progress hidden">
+    <div class="upload-bar-bg"><div id="uploadBar" class="upload-bar"></div></div>
+    <span id="uploadText"></span>
+  </div>
+</div>
+
+<!-- 通用输入弹窗 -->
+<div id="modalOverlay" class="modal-overlay hidden">
+  <div class="modal">
+    <h3 id="modalTitle"></h3>
+    <input id="modalInput" type="text">
+    <div class="modal-btns">
+      <button id="modalCancel">取消</button>
+      <button id="modalOk" class="primary">确定</button>
+    </div>
+  </div>
+</div>
+
+<!-- 文本编辑器弹窗 -->
+<div id="editorOverlay" class="modal-overlay hidden">
+  <div class="modal editor-modal">
+    <div class="editor-head">
+      <h3 id="editorTitle"></h3>
+      <span id="editorInfo" class="editor-info"></span>
+    </div>
+    <textarea id="editorBody" spellcheck="false"></textarea>
+    <div class="modal-btns">
+      <span id="editorMsg" class="editor-msg"></span>
+      <span class="spacer"></span>
+      <button id="editorClose">关闭</button>
+      <button id="editorSave" class="primary">保存 (Ctrl+S)</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>

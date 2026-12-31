@@ -1,0 +1,67 @@
+# Filebox Nginx 反代 + HTTPS 示例配置
+#
+# 使用方法:
+#   1. 把域名 A 记录解析到服务器公网 IP(内网服务器需路由器做 80/443 端口转发,
+#      或使用 DNS-01 方式签证书, 见 README)
+#   2. 替换下方 filebox.example.com 和证书路径
+#   3. 存入 /etc/nginx/conf.d/filebox.conf (或 openresty 的站点配置目录)
+#   4. nginx -t && nginx -s reload
+#
+# 注意: 服务器 80/443 若已被其他程序(如 openresty/1Panel)占用,
+#       请在其现有站点配置里添加, 不要重复监听同一端口。
+
+# HTTP -> HTTPS 跳转 (保留 ACME 挑战路径用于证书续签)
+server {
+    listen 80;
+    listen [::]:80;
+    server_name filebox.example.com;
+
+    location /.well-known/acme-challenge/ {
+        root /var/www/certbot;
+    }
+
+    location / {
+        return 301 https://$host$request_uri;
+    }
+}
+
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    http2 on;
+    server_name filebox.example.com;
+
+    # --- 证书 (certbot 签发后路径; 自签/商业证书同理替换) ---
+    ssl_certificate     /etc/letsencrypt/live/filebox.example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/filebox.example.com/privkey.pem;
+    ssl_protocols       TLSv1.2 TLSv1.3;
+    ssl_ciphers         HIGH:!aNULL:!MD5;
+    ssl_session_cache   shared:SSL:10m;
+    ssl_session_timeout 10m;
+
+    # 确认 HTTPS 稳定运行后可取消注释启用 HSTS(浏览器将强制 HTTPS 访问本域名)
+    # add_header Strict-Transport-Security "max-age=31536000" always;
+
+    # --- Filebox 反代 ---
+    # 上传大文件: 不限请求体大小, 关闭缓冲直接流式转发
+    client_max_body_size 0;
+    proxy_request_buffering off;
+
+    # 大文件上传/下载耗时较长, 放宽超时
+    proxy_connect_timeout 60s;
+    proxy_send_timeout    3600s;
+    proxy_read_timeout    3600s;
+
+    location / {
+        proxy_pass http://127.0.0.1:8080;   # Filebox 地址(同机部署用回环)
+        proxy_http_version 1.1;
+
+        # Host 必须传域名: 应用 CSRF Origin 校验依赖它, 传错会导致所有写操作 403
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "";
+    }
+}

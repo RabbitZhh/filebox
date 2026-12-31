@@ -1,0 +1,253 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  font-size: 14px;
+  color: #1f2937;
+  background: #f5f6f8;
+}
+
+.hidden { display: none !important; }
+button { cursor: pointer; }
+input[type="text"], input[type="password"] {
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 14px;
+  outline: none;
+}
+input[type="text"]:focus, input[type="password"]:focus { border-color: #2563eb; }
+button {
+  border: 1px solid #d1d5db;
+  background: #fff;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 13px;
+  color: #374151;
+}
+button:hover { background: #f3f4f6; }
+button:disabled { opacity: .45; cursor: default; }
+button.primary { background: #2563eb; border-color: #2563eb; color: #fff; }
+button.primary:hover { background: #1d4ed8; }
+button.danger { color: #dc2626; }
+button.danger:hover { background: #fef2f2; }
+
+/* ---------- 登录页 ---------- */
+#loginView {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.login-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 40px 36px;
+  width: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 4px 16px rgba(0,0,0,.06);
+}
+.login-card h1 { font-size: 26px; text-align: center; }
+.login-sub { text-align: center; color: #6b7280; margin-top: -8px; }
+.login-card button { padding: 10px; font-size: 15px; }
+.login-error {
+  color: #dc2626;
+  background: #fef2f2;
+  border-radius: 6px;
+  padding: 8px;
+  text-align: center;
+}
+
+/* ---------- 顶栏 ---------- */
+header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 10px 16px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.brand { font-weight: 700; font-size: 17px; color: #2563eb; }
+#breadcrumb { display: flex; align-items: center; flex-wrap: wrap; gap: 2px; }
+#breadcrumb a { color: #2563eb; text-decoration: none; padding: 2px 4px; border-radius: 4px; }
+#breadcrumb a:hover { background: #eff6ff; }
+.crumb-sep { color: #9ca3af; }
+.search-box { display: flex; gap: 6px; margin-left: auto; }
+.search-box input { width: 220px; }
+.header-actions { display: flex; align-items: center; gap: 6px; }
+.whoami { color: #6b7280; padding: 0 4px; }
+
+/* ---------- 主体 ---------- */
+main { padding: 16px; max-width: 1200px; margin: 0 auto; }
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  color: #6b7280;
+}
+.spacer { flex: 1; }
+.bulk-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  overflow: hidden;
+}
+thead th {
+  text-align: left;
+  font-weight: 600;
+  color: #6b7280;
+  background: #f9fafb;
+  padding: 9px 12px;
+  border-bottom: 1px solid #e5e7eb;
+  white-space: nowrap;
+  user-select: none;
+}
+th.sortable { cursor: pointer; }
+th.sortable:hover { color: #2563eb; }
+tbody td { padding: 8px 12px; border-bottom: 1px solid #f3f4f6; }
+tbody tr:hover { background: #f9fafb; }
+tbody tr:last-child td { border-bottom: none; }
+td.empty { text-align: center; color: #9ca3af; padding: 30px; }
+
+.col-check { width: 36px; }
+.col-name { min-width: 240px; }
+.col-size { width: 100px; white-space: nowrap; }
+.col-mtime { width: 160px; white-space: nowrap; }
+.col-path { max-width: 320px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.col-actions { width: 150px; white-space: nowrap; }
+.col-actions button { padding: 3px 8px; font-size: 12px; margin-right: 4px; }
+
+.name-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 14px;
+  color: #1f2937;
+  text-decoration: none;
+  text-align: left;
+}
+.name-link:hover { color: #2563eb; background: none; text-decoration: underline; }
+.path-link {
+  background: none; border: none; padding: 0;
+  color: #2563eb; font-size: 13px; text-decoration: underline;
+}
+
+/* ---------- 拖拽上传 ---------- */
+#dropOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(37, 99, 235, .08);
+  border: 3px dashed #2563eb;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  color: #2563eb;
+  pointer-events: none;
+}
+.upload-progress {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 12px 16px;
+  width: 300px;
+  box-shadow: 0 4px 16px rgba(0,0,0,.1);
+  z-index: 101;
+}
+.upload-bar-bg { background: #e5e7eb; border-radius: 4px; height: 8px; overflow: hidden; margin-bottom: 6px; }
+.upload-bar { background: #2563eb; height: 100%; width: 0; transition: width .2s; }
+#uploadText { font-size: 12px; color: #6b7280; }
+
+/* ---------- 弹窗 ---------- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.35);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.modal {
+  background: #fff;
+  border-radius: 10px;
+  padding: 22px;
+  width: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.modal h3 { font-size: 16px; }
+.modal-btns { display: flex; justify-content: flex-end; gap: 8px; }
+
+/* ---------- 文本编辑器 ---------- */
+.editor-modal {
+  width: 86%;
+  max-width: 960px;
+  height: 82vh;
+}
+.editor-head { display: flex; align-items: baseline; gap: 10px; }
+.editor-head h3 { font-size: 16px; }
+.editor-info { color: #9ca3af; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#editorBody {
+  flex: 1;
+  width: 100%;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 10px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  resize: none;
+  outline: none;
+}
+#editorBody:focus { border-color: #2563eb; }
+.editor-msg { color: #dc2626; font-size: 12px; }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: #111827;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 8px;
+  opacity: 0;
+  transition: all .25s;
+  z-index: 300;
+  max-width: 80vw;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast.error { background: #dc2626; }
+
+@media (max-width: 720px) {
+  .search-box input { width: 130px; }
+  .col-mtime { display: none; }
+}
